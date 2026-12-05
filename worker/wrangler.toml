@@ -1,0 +1,8 @@
+name = "metodichka-zamechaniya"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+
+routes = [
+  { pattern = "zamechaniya.dnx-node-7.store", custom_domain = true }
+]
