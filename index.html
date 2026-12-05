@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Методичка: местное обезболивание</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <div class="header-row">
+      <h1 id="doc-title">Методичка: местное обезболивание</h1>
+      <button id="btn-my" class="btn btn-secondary" type="button">Мои замечания</button>
+    </div>
+    <p class="hint">Выделите текст, нажмите «Замечание», напишите, что не так</p>
+    <div id="sent-count" class="sent-count">Отправлено: 0</div>
+  </div>
+</header>
+
+<main>
+  <div id="status" class="status">Загрузка PDF...</div>
+  <div id="pages" class="pages"></div>
+</main>
+
+<button id="fab" class="fab" type="button" hidden>Замечание</button>
+
+<div id="modal" class="overlay" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-head">
+      <h2 id="modal-title">Замечание</h2>
+      <button id="modal-x" class="icon-btn" type="button" aria-label="Закрыть">×</button>
+    </div>
+
+    <form id="remark-form">
+      <div id="quote-box" class="field">
+        <div class="label-row">
+          <label for="f-quote">Цитата</label>
+          <button id="quote-clear" class="link-btn" type="button">Стереть</button>
+        </div>
+        <textarea id="f-quote" class="quote" rows="3" readonly></textarea>
+      </div>
+
+      <div class="field">
+        <label for="f-page">Страница</label>
+        <input id="f-page" type="number" min="1" step="1" inputmode="numeric" required>
+      </div>
+
+      <div class="field">
+        <label for="f-comment">Что не так / как правильно</label>
+        <textarea id="f-comment" rows="4" required></textarea>
+      </div>
+
+      <div class="field">
+        <label for="f-name">Ваше имя</label>
+        <input id="f-name" type="text" maxlength="100" autocomplete="name">
+      </div>
+
+      <div class="modal-actions">
+        <button id="btn-cancel" class="btn" type="button">Отмена</button>
+        <button id="btn-send" class="btn btn-primary" type="submit">Отправить</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="list-overlay" class="overlay" hidden>
+  <div class="modal modal-list" role="dialog" aria-modal="true" aria-labelledby="list-title">
+    <div class="modal-head">
+      <h2 id="list-title">Мои замечания</h2>
+      <button id="list-x" class="icon-btn" type="button" aria-label="Закрыть">×</button>
+    </div>
+
+    <div id="list-body" class="list-body"></div>
+
+    <div class="modal-actions list-actions">
+      <button id="btn-copy" class="btn" type="button">Скопировать все</button>
+      <button id="btn-resend" class="btn" type="button">Отправить неотправленные</button>
+      <button id="btn-list-close" class="btn btn-primary" type="button">Закрыть</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<noscript>Для просмотра методички и отправки замечаний нужен JavaScript.</noscript>
+
+<script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/legacy/build/pdf.min.js" onerror="window.__pdfjsFailed=true"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
